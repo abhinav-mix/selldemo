@@ -1,0 +1,10 @@
+/* Netlify SPA redirect rule – serves index.html for all routes */
+/*  path      status  */
+/*  ------    ------  */
+/*  Uncomment the line below if you add client-side routing (e.g., React Router) */
+
+/* /* Redirect */ */
+
+# This is a static multi-page site (no SPA routing needed).
+# All links are anchor (#) based. However, include a safe fallback:
+/index.html   /index.html   200

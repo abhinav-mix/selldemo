@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart | Best Supplement Shop in Khurja & Bulandshahr | IRONDOSE</title>
+  <meta name="description" content="Review your shopping cart items and order 100% genuine gym supplements, whey proteins, and health vitamins in Khurja from IRONDOSE NUTRITION." />
+  <meta name="keywords" content="best supplement shop in Khurja, protein powder shop in Khurja, authentic whey protein Khurja, genuine gym supplements Khurja, IRONDOSE Khurja, IRONDOSE NUTRITION Khurja, supplement shop near me, protein store near me, gym supplements Bulandshahr, original whey protein Bulandshahr, body building supplements Khurja, cheap supplement store Khurja, health food store Khurja" />
+  <link rel="canonical" href="https://irondose.in/cart.html" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;family=Oswald:wght@400;500;600;700&amp;family=display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body class="cart-page-body">
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar scrolled" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <a href="index.html#home" class="nav-logo" aria-label="IRONDOSE Home">
+        <span class="logo-icon"><i class="fas fa-dumbbell"></i></span>
+        <span class="logo-text">IRON<span class="logo-accent">DOSE</span></span>
+      </a>
+
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html#home" class="nav-link">Home</a></li>
+        <li><a href="offers.html" class="nav-link">Offers</a></li>
+        <li><a href="index.html#products" class="nav-link">Products</a></li>
+        <li><a href="authenticity.html" class="nav-link">Authenticity</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="about.html" class="nav-link">About Us</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/917253076678" class="btn-whatsapp-nav" target="_blank" rel="noopener" aria-label="Contact on WhatsApp">
+          <i class="fab fa-whatsapp"></i> <span>WhatsApp</span>
+        </a>
+        <!-- Cart Button -->
+        <a href="cart.html" class="cart-nav-btn active-nav-btn" id="cart-nav-btn" aria-label="View cart">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav Overlay -->
+  <div class="mobile-overlay" id="mobile-overlay"></div>
+
+  <!-- ========== CART PAGE WRAPPER ========== -->
+  <main class="cart-main-container">
+    <div class="cart-container-inner">
+      <div class="cart-page-header">
+        <h1 class="cart-page-title"><i class="fas fa-shopping-cart"></i> Shopping Cart</h1>
+        <p class="cart-page-subtitle">Verify your selected products and checkout via WhatsApp</p>
+      </div>
+
+      <div class="cart-layout-grid" id="cart-layout-grid">
+        <!-- Left Side: Product List -->
+        <div class="cart-items-section">
+          <!-- Empty State -->
+          <div class="cart-empty-state" id="cart-empty-state" style="display: none;">
+            <div class="empty-state-icon">
+              <i class="fas fa-shopping-cart"></i>
+            </div>
+            <h2>Your cart is empty!</h2>
+            <p>Looks like you haven't added any products to your cart yet. Fuel your gains today!</p>
+            <a href="index.html#products" class="btn-primary">
+              <span>Browse Products</span> <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+
+          <!-- Products container list -->
+          <ul class="cart-products-list" id="cart-products-list" role="list"></ul>
+
+          <!-- Delivery Address Form -->
+          <div class="cart-delivery-address-section" id="cart-delivery-address-section" style="display: none;">
+            <h3 style="font-family: var(--font-heading); font-size: 1.5rem; text-transform: uppercase; color: var(--clr-text); display: flex; align-items: center; gap: 10px; border-bottom: 2px solid var(--clr-border); padding-bottom: 8px; margin: 0;">
+              <i class="fas fa-truck-ramp-box" style="color: var(--clr-lime);"></i> Delivery Address
+            </h3>
+            <form id="address-form" class="address-form">
+              <div class="form-group form-group-full">
+                <label for="address-name">Full Name *</label>
+                <input type="text" id="address-name" required placeholder="Enter your full name">
+              </div>
+              <div class="form-group">
+                <label for="address-phone">Phone Number *</label>
+                <input type="tel" id="address-phone" required placeholder="10-digit mobile number" pattern="[6789][0-9]{9}">
+              </div>
+              <div class="form-group">
+                <label for="address-pincode">Pincode *</label>
+                <input type="text" id="address-pincode" required placeholder="6-digit pincode" maxlength="6" pattern="\d{6}">
+              </div>
+              <div class="form-group form-group-full">
+                <label for="address-flat">Flat, House no., Building, Company, Apartment *</label>
+                <input type="text" id="address-flat" required placeholder="e.g. House No. 123, Ground Floor">
+              </div>
+              <div class="form-group form-group-full">
+                <label for="address-area">Area, Street, Sector, Village *</label>
+                <input type="text" id="address-area" required placeholder="e.g. Near Shiv Mandir, Main Road">
+              </div>
+              <div class="form-group">
+                <label for="address-city">Town/City *</label>
+                <input type="text" id="address-city" required placeholder="e.g. Khurja">
+              </div>
+              <div class="form-group">
+                <label for="address-state">State *</label>
+                <input type="text" id="address-state" required placeholder="e.g. Uttar Pradesh">
+              </div>
+            </form>
+          </div>
+
+          <!-- Continue Shopping CTA -->
+          <div class="cart-continue-shopping" id="cart-continue-shopping">
+            <a href="index.html#products" class="btn-back-to-shop">
+              <i class="fas fa-arrow-left"></i> Continue Shopping
+            </a>
+            <button class="btn-clear-all" id="btn-clear-all">
+              <i class="fas fa-trash-alt"></i> Clear Cart
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Side: Sticky Price Details Panel (Desktop) -->
+        <div class="cart-summary-section" id="cart-summary-section">
+          <div class="price-details-card" id="price-details-card">
+            <h3 class="summary-card-title">Price Details</h3>
+            
+            <!-- Dynamic Shipping Progress Bar -->
+            <div class="shipping-progress-container" id="shipping-progress-container">
+              <div class="shipping-progress-text" id="shipping-progress-text">Add Rs.1,999 more for FREE delivery!</div>
+              <div class="shipping-progress-bar-bg">
+                <div class="shipping-progress-bar" id="shipping-progress-bar" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <!-- Pincode Shipping Estimator -->
+            <div class="pincode-estimator">
+              <label for="pincode-input" class="pincode-label"><i class="fas fa-location-dot"></i> Delivery Pincode</label>
+              <div class="pincode-input-group">
+                <input type="text" id="pincode-input" placeholder="Enter 6-digit pincode" maxlength="6" pattern="\d{6}">
+                <button type="button" id="btn-apply-pincode" class="btn-apply-pincode">Apply</button>
+              </div>
+              <span id="pincode-feedback" class="pincode-feedback"></span>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <!-- Coupon Code Section -->
+            <div class="coupon-section">
+              <label for="coupon-input" class="coupon-label"><i class="fas fa-ticket-alt"></i> Apply Coupon Code</label>
+              <div class="coupon-input-group">
+                <input type="text" id="coupon-input" placeholder="e.g., IRON10, FIT20, GET500" style="text-transform: uppercase;">
+                <button type="button" id="btn-apply-coupon" class="btn-apply-coupon">Apply</button>
+              </div>
+              <span id="coupon-feedback" class="coupon-feedback"></span>
+            </div>
+
+            <div class="summary-divider"></div>
+            
+            <div class="summary-row">
+              <span>Price (<span id="summary-items-count">0</span> items)</span>
+              <span id="summary-mrp-total">Rs.0</span>
+            </div>
+            <div class="summary-row summary-savings-row">
+              <span>Discount</span>
+              <span id="summary-savings-total">-Rs.0</span>
+            </div>
+            <div class="summary-row summary-coupon-row" id="summary-coupon-row" style="display: none; color: #16a34a; font-weight: 600;">
+              <span>Coupon Discount (<span id="summary-coupon-code-name"></span>)</span>
+              <span id="summary-coupon-discount-val">-Rs.0</span>
+            </div>
+            <div class="summary-row">
+              <span>GST (18% Included)</span>
+              <span id="summary-gst-total">Rs.0</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Charges</span>
+              <span id="summary-delivery-charge">Rs.0</span>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row total-row">
+              <span>Total Amount</span>
+              <span id="summary-final-total" class="total-amount-highlight">Rs.0</span>
+            </div>
+
+            <div class="summary-divider"></div>
+            
+            <p class="savings-congrats-text" id="savings-congrats-text">
+              You will save <strong id="summary-savings-msg">Rs.0</strong> on this order!
+            </p>
+
+            <a href="#" id="desktop-checkout-btn" class="btn-checkout-wa" target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp"></i> Proceed to Order on WhatsApp
+            </a>
+            <div class="checkout-guarantee">
+              <i class="fas fa-shield-halved"></i> 100% Authentic Products Verified
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========== MOBILE STICKY BOTTOM CHECKOUT BAR ========== -->
+  <div class="mobile-sticky-checkout-bar" id="mobile-sticky-checkout-bar">
+    <div class="mobile-checkout-bar-inner">
+      <div class="mobile-checkout-price-info">
+        <span class="mobile-price-label">Total Amount</span>
+        <span class="mobile-price-val" id="mobile-price-val">Rs.0</span>
+        <span class="mobile-savings-badge" id="mobile-savings-badge">Save Rs.0</span>
+      </div>
+      <a href="#" id="mobile-checkout-btn" class="btn-mobile-checkout-wa" target="_blank" rel="noopener">
+        <span>Order Now</span> <i class="fab fa-whatsapp"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" id="contact" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-top">
+
+        <!-- Brand Column -->
+        <div class="footer-col footer-brand-col">
+          <a href="index.html#home" class="footer-logo">
+            <span class="logo-icon"><i class="fas fa-dumbbell"></i></span>
+            <span class="logo-text">IRON<span class="logo-accent">DOSE</span></span>
+          </a>
+          <p class="footer-tagline">Fueling Champions since 2021. Premium supplements, authentic products, real results.</p>
+          <div class="footer-socials" aria-label="Social media links">
+            <a href="#" class="social-link" aria-label="Follow us on Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="Follow us on Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Follow us on YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://wa.me/917253076678" class="social-link social-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#products">All Products</a></li>
+            <li><a href="offers.html">Special Offers</a></li>
+            <li><a href="authenticity.html">Authenticity</a></li>
+            <li><a href="gallery.html">Customer Gallery</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="faq.html">FAQs</a></li>
+          </ul>
+        </div>
+
+        <!-- Categories -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Categories</h4>
+          <ul class="footer-links" role="list">
+            <li><a href="index.html#products">Whey Protein</a></li>
+            <li><a href="index.html#products">Mass Gainers</a></li>
+            <li><a href="index.html#products">Pre-Workouts</a></li>
+            <li><a href="index.html#products">BCAA / Amino</a></li>
+            <li><a href="index.html#products">Vitamins</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-col">
+          <h4 class="footer-col-title">Contact Us</h4>
+          <ul class="footer-links footer-contact" role="list">
+            <li>
+              <a href="https://wa.me/917253076678" target="_blank" rel="noopener">
+                <i class="fab fa-whatsapp"></i> +91 72530 76678
+              </a>
+            </li>
+            <li>
+              <a href="mailto:support@irondose.in">
+                <i class="fas fa-envelope"></i> support@irondose.in
+              </a>
+            </li>
+            <li>
+              <span><i class="fas fa-clock"></i> Mon-Sat: 9am - 9pm IST</span>
+            </li>
+          </ul>
+        </div>
+
+      </div><!-- end footer-top -->
+
+      <!-- Disclaimer -->
+      <div class="footer-disclaimer" role="note">
+        <i class="fas fa-info-circle"></i>
+        <p>
+          <strong>Authenticity Disclaimer:</strong> All products sold by IRONDOSE NUTRITION are sourced directly from authorized brand distributors and verified authentic. We are not affiliated with, endorsed by, or officially connected to any supplement brand unless stated. Supplement results may vary based on individual diet, training, and genetics. Please consult a healthcare professional before starting any supplement regimen.
+        </p>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2025 IRONDOSE. All rights reserved. | Designed with <i class="fas fa-dumbbell"></i> for Champions</p>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Refund Policy</a>
+        </div>
+      </div>
+
+    </div><!-- end footer-container -->
+  </footer>
+
+  <!-- JS Scripts -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/cart.js"></script>
+</body>
+</html>
